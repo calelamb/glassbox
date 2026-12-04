@@ -1,0 +1,16 @@
+{
+  "name": "glassbox-local",
+  "owner": {
+    "name": "Glassbox"
+  },
+  "plugins": [
+    {
+      "name": "glassbox",
+      "source": "./plugins/glassbox",
+      "description": "Inspect local activity and recorded events."
+    }
+  ],
+  "metadata": {
+    "description": "The local Glassbox integration for Claude Code."
+  }
+}

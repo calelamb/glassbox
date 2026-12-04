@@ -1,0 +1,23 @@
+{
+  "glassbox": {
+    "SessionStart": [
+      {"type": "command", "command": "python3 -I ./scripts/hook.py antigravity SessionStart", "timeout": 1}
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {"type": "command", "command": "python3 -I ./scripts/hook.py antigravity PreToolUse", "timeout": 1}
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {"type": "command", "command": "python3 -I ./scripts/hook.py antigravity PostToolUse", "timeout": 1}
+        ]
+      }
+    ]
+  }
+}

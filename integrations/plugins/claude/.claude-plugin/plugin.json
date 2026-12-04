@@ -1,0 +1,16 @@
+{
+  "name": "glassbox",
+  "version": "0.1.0",
+  "description": "Open the local Glassbox inspector and report agent lifecycle and tool metadata.",
+  "author": {
+    "name": "Glassbox"
+  },
+  "license": "MIT",
+  "network": {
+    "hosts": [
+      "127.0.0.1",
+      "[::1]",
+      "localhost"
+    ]
+  }
+}

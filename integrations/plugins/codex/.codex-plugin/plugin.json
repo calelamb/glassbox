@@ -1,0 +1,12 @@
+{
+  "name": "glassbox",
+  "version": "0.1.0",
+  "description": "Open the local Glassbox inspector and report agent lifecycle and tool metadata.",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Glassbox",
+    "shortDescription": "Inspect local activity and recorded events.",
+    "category": "Productivity"
+  }
+}

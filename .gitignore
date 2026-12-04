@@ -1,0 +1,17 @@
+/bin/
+/dist/
+viewer/node_modules/
+viewer/dist/
+web/assets/*
+!web/assets/BUILD.txt
+.superpowers/
+*.jsonl
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.glassbox-state/
+viewer/test-results/
+viewer/playwright-report/
+benchmarks/ingestion/rust/target/

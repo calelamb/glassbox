@@ -1,0 +1,1077 @@
+{
+  "burst": {
+    "acknowledgedAfterTargetWindow": 0,
+    "acknowledgedPerSecond": [
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000
+    ],
+    "actorCount": 24,
+    "collectorCpuPctOneCore": 49.43,
+    "collectorCpuSec": 4.94,
+    "collectorMeasureSec": 9.9946,
+    "collectorPeakRssBytes": 255291392,
+    "journalBytes": 54112203,
+    "journalErrors": [],
+    "journalEvents": 100001,
+    "journalEventsBySource": {
+      "benchmark.synthetic": 100001
+    },
+    "offeredAfterTargetWindow": 0,
+    "offeredEvents": 100000,
+    "offeredPerSecond": [
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000
+    ],
+    "retainedEvents": 100001,
+    "retentionDropped": 0,
+    "scheduledSendWallSec": 9.993900813999971,
+    "seedEvents": 1,
+    "sourceDropped": 0,
+    "sources": [
+      {
+        "dropped": 0,
+        "name": "benchmark.synthetic"
+      }
+    ],
+    "targetDurationSec": 10,
+    "targetEventsPerSec": 10000
+  },
+  "canvasViewer": {
+    "acknowledgedAfterTargetWindow": 0,
+    "acknowledgedPerSecond": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "actorCount": 24,
+    "collectorCpuPctOneCore": 8.87,
+    "collectorCpuSec": 0.94,
+    "collectorMeasureSec": 10.6007,
+    "collectorPeakRssBytes": 38621184,
+    "journalBytes": 5371220,
+    "journalErrors": [],
+    "journalEvents": 10001,
+    "journalEventsBySource": {
+      "benchmark.synthetic": 10001
+    },
+    "offeredAfterTargetWindow": 0,
+    "offeredEvents": 10000,
+    "offeredPerSecond": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "retainedEvents": 10001,
+    "retentionDropped": 0,
+    "scheduledSendWallSec": 9.99129785400055,
+    "seedEvents": 1,
+    "sourceDropped": 0,
+    "sources": [
+      {
+        "dropped": 0,
+        "name": "benchmark.synthetic"
+      }
+    ],
+    "targetDurationSec": 10,
+    "targetEventsPerSec": 1000,
+    "viewer": {
+      "animationIntervalMs": {
+        "count": 635,
+        "max": 16.80000000000109,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999272
+      },
+      "browserVersion": "159.0.8154.6",
+      "drawIntervalMs": {
+        "count": 322,
+        "max": 40.5,
+        "p50": 33.299999999813735,
+        "p95": 34.90000000037253
+      },
+      "observedToPaintMs": {
+        "count": 10000,
+        "max": 118,
+        "p50": 64,
+        "p95": 105
+      },
+      "paintCostMs": {
+        "count": 102,
+        "max": 1.7999999998137355,
+        "p50": 0.5,
+        "p95": 0.7999999998137355
+      },
+      "receivedToPaintMs": {
+        "count": 10000,
+        "max": 118,
+        "p50": 64,
+        "p95": 105
+      },
+      "renderer": "canvas",
+      "viewport": [
+        360,
+        640
+      ],
+      "visibility": "visible"
+    }
+  },
+  "fileWorkload": {
+    "files": 3500,
+    "medianSlowdownPercent": {
+      "deep": 303.5099229931221,
+      "headless": 2.640151461463258,
+      "off": 0.0,
+      "sidebar": 5.674512922404684
+    },
+    "rounds": 4,
+    "runs": {
+      "deep": [
+        {
+          "collectorCpuPctOneCore": 79.02,
+          "collectorCpuSec": 6.67,
+          "collectorMeasureSec": 8.4411,
+          "collectorPeakRssBytes": 135204864,
+          "deep": {
+            "capture": [
+              {
+                "operation": "deep capture began",
+                "status": "observed"
+              },
+              {
+                "operation": "deep capture ended",
+                "status": "stopped"
+              }
+            ],
+            "traceCommandExit": 0,
+            "traceCommandOutput": "{\n  \"run\": \"benchmark-deep\",\n  \"status\": \"requested\"\n}",
+            "tracePermissionErrno": 0
+          },
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 40510444,
+          "journalErrors": [],
+          "journalEvents": 70040,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3,
+            "linux.strace": 70014
+          },
+          "retainedEvents": 70040,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "linux.strace"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 8.231784638000136
+        },
+        {
+          "collectorCpuPctOneCore": 80.55,
+          "collectorCpuSec": 6.82,
+          "collectorMeasureSec": 8.4664,
+          "collectorPeakRssBytes": 135254016,
+          "deep": {
+            "capture": [
+              {
+                "operation": "deep capture began",
+                "status": "observed"
+              },
+              {
+                "operation": "deep capture ended",
+                "status": "stopped"
+              }
+            ],
+            "traceCommandExit": 0,
+            "traceCommandOutput": "{\n  \"run\": \"benchmark-deep\",\n  \"status\": \"requested\"\n}",
+            "tracePermissionErrno": 0
+          },
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 40510309,
+          "journalErrors": [],
+          "journalEvents": 70040,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3,
+            "linux.strace": 70014
+          },
+          "retainedEvents": 70040,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "linux.strace"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 8.28841395299969
+        },
+        {
+          "collectorCpuPctOneCore": 80.61,
+          "collectorCpuSec": 6.68,
+          "collectorMeasureSec": 8.2873,
+          "collectorPeakRssBytes": 134377472,
+          "deep": {
+            "capture": [
+              {
+                "operation": "deep capture began",
+                "status": "observed"
+              },
+              {
+                "operation": "deep capture ended",
+                "status": "stopped"
+              }
+            ],
+            "traceCommandExit": 0,
+            "traceCommandOutput": "{\n  \"run\": \"benchmark-deep\",\n  \"status\": \"requested\"\n}",
+            "tracePermissionErrno": 0
+          },
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 40510287,
+          "journalErrors": [],
+          "journalEvents": 70040,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3,
+            "linux.strace": 70014
+          },
+          "retainedEvents": 70040,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "linux.strace"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 8.111241835000328
+        },
+        {
+          "collectorCpuPctOneCore": 80.53,
+          "collectorCpuSec": 6.61,
+          "collectorMeasureSec": 8.2084,
+          "collectorPeakRssBytes": 134172672,
+          "deep": {
+            "capture": [
+              {
+                "operation": "deep capture began",
+                "status": "observed"
+              },
+              {
+                "operation": "deep capture ended",
+                "status": "stopped"
+              }
+            ],
+            "traceCommandExit": 0,
+            "traceCommandOutput": "{\n  \"run\": \"benchmark-deep\",\n  \"status\": \"requested\"\n}",
+            "tracePermissionErrno": 0
+          },
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 40510226,
+          "journalErrors": [],
+          "journalEvents": 70040,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3,
+            "linux.strace": 70014
+          },
+          "retainedEvents": 70040,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "linux.strace"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 8.00997560199994
+        },
+        {
+          "collectorCpuPctOneCore": 77.69,
+          "collectorCpuSec": 6.66,
+          "collectorMeasureSec": 8.5726,
+          "collectorPeakRssBytes": 134909952,
+          "deep": {
+            "capture": [
+              {
+                "operation": "deep capture began",
+                "status": "observed"
+              },
+              {
+                "operation": "deep capture ended",
+                "status": "stopped"
+              }
+            ],
+            "traceCommandExit": 0,
+            "traceCommandOutput": "{\n  \"run\": \"benchmark-deep\",\n  \"status\": \"requested\"\n}",
+            "tracePermissionErrno": 0
+          },
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 40509977,
+          "journalErrors": [],
+          "journalEvents": 70040,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3,
+            "linux.strace": 70014
+          },
+          "retainedEvents": 70040,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "linux.strace"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 8.358092326000587
+        }
+      ],
+      "headless": [
+        {
+          "collectorCpuPctOneCore": 0.0,
+          "collectorCpuSec": 0.0,
+          "collectorMeasureSec": 2.2183,
+          "collectorPeakRssBytes": 11431936,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15084,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 2.0312546099994506
+        },
+        {
+          "collectorCpuPctOneCore": 0.0,
+          "collectorCpuSec": 0.0,
+          "collectorMeasureSec": 2.3906,
+          "collectorPeakRssBytes": 11436032,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15118,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 2.201788299999862
+        },
+        {
+          "collectorCpuPctOneCore": 0.0,
+          "collectorCpuSec": 0.0,
+          "collectorMeasureSec": 2.2159,
+          "collectorPeakRssBytes": 11304960,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15121,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 2.033324279000226
+        },
+        {
+          "collectorCpuPctOneCore": 0.0,
+          "collectorCpuSec": 0.0,
+          "collectorMeasureSec": 2.3285,
+          "collectorPeakRssBytes": 12791808,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15085,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 2.181964592999975
+        },
+        {
+          "collectorCpuPctOneCore": 0.0,
+          "collectorCpuSec": 0.0,
+          "collectorMeasureSec": 2.2749,
+          "collectorPeakRssBytes": 11468800,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15072,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "wallSec": 2.0939054380005473
+        }
+      ],
+      "off": [
+        {
+          "filesCompiledAndVerified": 14000,
+          "wallSec": 2.1168102689998705
+        },
+        {
+          "filesCompiledAndVerified": 14000,
+          "wallSec": 2.0885960899995553
+        },
+        {
+          "filesCompiledAndVerified": 14000,
+          "wallSec": 1.939165222000156
+        },
+        {
+          "filesCompiledAndVerified": 14000,
+          "wallSec": 1.961990357999639
+        },
+        {
+          "filesCompiledAndVerified": 14000,
+          "wallSec": 2.0400451559999055
+        }
+      ],
+      "sidebar": [
+        {
+          "collectorCpuPctOneCore": 0.84,
+          "collectorCpuSec": 0.02,
+          "collectorMeasureSec": 2.367,
+          "collectorPeakRssBytes": 13799424,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15068,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "viewer": {
+            "animationIntervalMs": {
+              "count": 140,
+              "max": 16.800000000000182,
+              "p50": 16.699999999999818,
+              "p95": 16.799999999999955
+            },
+            "browserVersion": "159.0.8154.6",
+            "drawIntervalMs": {
+              "count": 71,
+              "max": 35,
+              "p50": 33.299999999813735,
+              "p95": 34.299999999813735
+            },
+            "observedToPaintMs": {
+              "count": 16,
+              "max": 99,
+              "p50": 58,
+              "p95": 99
+            },
+            "paintCostMs": {
+              "count": 7,
+              "max": 2.800000000745058,
+              "p50": 1,
+              "p95": 2.800000000745058
+            },
+            "receivedToPaintMs": {
+              "count": 16,
+              "max": 99,
+              "p50": 58,
+              "p95": 99
+            },
+            "renderer": "three",
+            "viewport": [
+              360,
+              640
+            ],
+            "visibility": "visible"
+          },
+          "wallSec": 2.1558077820000108
+        },
+        {
+          "collectorCpuPctOneCore": 0.43,
+          "collectorCpuSec": 0.01,
+          "collectorMeasureSec": 2.3453,
+          "collectorPeakRssBytes": 13914112,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15121,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "viewer": {
+            "animationIntervalMs": {
+              "count": 138,
+              "max": 16.799999999999955,
+              "p50": 16.699999999999818,
+              "p95": 16.799999999999727
+            },
+            "browserVersion": "159.0.8154.6",
+            "drawIntervalMs": {
+              "count": 70,
+              "max": 35,
+              "p50": 33.299999999813735,
+              "p95": 34.200000000186265
+            },
+            "observedToPaintMs": {
+              "count": 17,
+              "max": 96,
+              "p50": 39,
+              "p95": 96
+            },
+            "paintCostMs": {
+              "count": 9,
+              "max": 3.2999999998137355,
+              "p50": 1,
+              "p95": 3.2999999998137355
+            },
+            "receivedToPaintMs": {
+              "count": 17,
+              "max": 96,
+              "p50": 38,
+              "p95": 96
+            },
+            "renderer": "three",
+            "viewport": [
+              360,
+              640
+            ],
+            "visibility": "visible"
+          },
+          "wallSec": 2.0923998400003256
+        },
+        {
+          "collectorCpuPctOneCore": 0.43,
+          "collectorCpuSec": 0.01,
+          "collectorMeasureSec": 2.3075,
+          "collectorPeakRssBytes": 13807616,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15060,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "viewer": {
+            "animationIntervalMs": {
+              "count": 137,
+              "max": 16.800000000000068,
+              "p50": 16.699999999999932,
+              "p95": 16.700000000000273
+            },
+            "browserVersion": "159.0.8154.6",
+            "drawIntervalMs": {
+              "count": 69,
+              "max": 35.5,
+              "p50": 33.299999999813735,
+              "p95": 34.200000000186265
+            },
+            "observedToPaintMs": {
+              "count": 16,
+              "max": 84,
+              "p50": 26,
+              "p95": 84
+            },
+            "paintCostMs": {
+              "count": 7,
+              "max": 3.400000000372529,
+              "p50": 1,
+              "p95": 3.400000000372529
+            },
+            "receivedToPaintMs": {
+              "count": 16,
+              "max": 83,
+              "p50": 25,
+              "p95": 83
+            },
+            "renderer": "three",
+            "viewport": [
+              360,
+              640
+            ],
+            "visibility": "visible"
+          },
+          "wallSec": 2.1020652500001233
+        },
+        {
+          "collectorCpuPctOneCore": 0.4,
+          "collectorCpuSec": 0.01,
+          "collectorMeasureSec": 2.4759,
+          "collectorPeakRssBytes": 13799424,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15777,
+          "journalErrors": [],
+          "journalEvents": 27,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 4
+          },
+          "retainedEvents": 27,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "viewer": {
+            "animationIntervalMs": {
+              "count": 147,
+              "max": 16.800000000000182,
+              "p50": 16.699999999999932,
+              "p95": 16.700000000000273
+            },
+            "browserVersion": "159.0.8154.6",
+            "drawIntervalMs": {
+              "count": 74,
+              "max": 35.700000000186265,
+              "p50": 33.299999999813735,
+              "p95": 34.200000000186265
+            },
+            "observedToPaintMs": {
+              "count": 16,
+              "max": 82,
+              "p50": 59,
+              "p95": 82
+            },
+            "paintCostMs": {
+              "count": 8,
+              "max": 3.2999999998137355,
+              "p50": 0.900000000372529,
+              "p95": 3.2999999998137355
+            },
+            "receivedToPaintMs": {
+              "count": 16,
+              "max": 81,
+              "p50": 47,
+              "p95": 81
+            },
+            "renderer": "three",
+            "viewport": [
+              360,
+              640
+            ],
+            "visibility": "visible"
+          },
+          "wallSec": 2.2740340880000076
+        },
+        {
+          "collectorCpuPctOneCore": 0.42,
+          "collectorCpuSec": 0.01,
+          "collectorMeasureSec": 2.3809,
+          "collectorPeakRssBytes": 13742080,
+          "filesCompiledAndVerified": 14000,
+          "journalBytes": 15117,
+          "journalErrors": [],
+          "journalEvents": 26,
+          "journalEventsBySource": {
+            "benchmark.file-workload": 16,
+            "docker.events": 7,
+            "docker.top": 3
+          },
+          "retainedEvents": 26,
+          "retentionDropped": 0,
+          "sourceDropped": 0,
+          "sources": [
+            {
+              "dropped": 0,
+              "name": "docker.events"
+            },
+            {
+              "dropped": 0,
+              "name": "docker.top"
+            },
+            {
+              "dropped": 0,
+              "name": "benchmark.file-workload"
+            }
+          ],
+          "viewer": {
+            "animationIntervalMs": {
+              "count": 140,
+              "max": 16.800000000000182,
+              "p50": 16.699999999999932,
+              "p95": 16.700000000000273
+            },
+            "browserVersion": "159.0.8154.6",
+            "drawIntervalMs": {
+              "count": 72,
+              "max": 35.60000000055879,
+              "p50": 33.299999999813735,
+              "p95": 34.10000000055879
+            },
+            "observedToPaintMs": {
+              "count": 16,
+              "max": 86,
+              "p50": 64,
+              "p95": 86
+            },
+            "paintCostMs": {
+              "count": 7,
+              "max": 3.099999999627471,
+              "p50": 1,
+              "p95": 3.099999999627471
+            },
+            "receivedToPaintMs": {
+              "count": 16,
+              "max": 85,
+              "p50": 56,
+              "p95": 85
+            },
+            "renderer": "three",
+            "viewport": [
+              360,
+              640
+            ],
+            "visibility": "visible"
+          },
+          "wallSec": 2.161270334000619
+        }
+      ]
+    }
+  },
+  "host": {
+    "containerImage": "python@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+    "dockerContext": "default",
+    "logicalCpuCount": 16,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "viewer": {
+    "acknowledgedAfterTargetWindow": 0,
+    "acknowledgedPerSecond": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "actorCount": 24,
+    "collectorCpuPctOneCore": 9.05,
+    "collectorCpuSec": 0.96,
+    "collectorMeasureSec": 10.6037,
+    "collectorPeakRssBytes": 38551552,
+    "journalBytes": 5371850,
+    "journalErrors": [],
+    "journalEvents": 10001,
+    "journalEventsBySource": {
+      "benchmark.synthetic": 10001
+    },
+    "offeredAfterTargetWindow": 0,
+    "offeredEvents": 10000,
+    "offeredPerSecond": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "retainedEvents": 10001,
+    "retentionDropped": 0,
+    "scheduledSendWallSec": 9.990792736999538,
+    "seedEvents": 1,
+    "sourceDropped": 0,
+    "sources": [
+      {
+        "dropped": 0,
+        "name": "benchmark.synthetic"
+      }
+    ],
+    "targetDurationSec": 10,
+    "targetEventsPerSec": 1000,
+    "viewer": {
+      "animationIntervalMs": {
+        "count": 634,
+        "max": 33.19999999999999,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999272
+      },
+      "browserVersion": "159.0.8154.6",
+      "drawIntervalMs": {
+        "count": 322,
+        "max": 43,
+        "p50": 33.299999999813735,
+        "p95": 38.60000000055879
+      },
+      "observedToPaintMs": {
+        "count": 10000,
+        "max": 119,
+        "p50": 65,
+        "p95": 108
+      },
+      "paintCostMs": {
+        "count": 102,
+        "max": 16.200000000186265,
+        "p50": 3.400000000372529,
+        "p95": 6.2999999998137355
+      },
+      "receivedToPaintMs": {
+        "count": 10000,
+        "max": 119,
+        "p50": 64,
+        "p95": 108
+      },
+      "renderer": "three",
+      "viewport": [
+        360,
+        640
+      ],
+      "visibility": "visible"
+    }
+  }
+}

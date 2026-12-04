@@ -1,0 +1,12 @@
+{
+  "name": "glassbox-local",
+  "interface": {"displayName": "Glassbox Local"},
+  "plugins": [
+    {
+      "name": "glassbox",
+      "source": {"source": "local", "path": "./plugins/glassbox"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

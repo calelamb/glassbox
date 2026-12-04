@@ -1,0 +1,56 @@
+{
+  "name": "inspector",
+  "displayName": "Glassbox",
+  "description": "Watch live sandbox activity and explore recorded evidence in the Glassbox inspector.",
+  "publisher": "glassbox",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "https://github.com/calelamb/glassbox.git"},
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "activationEvents": ["onUri"],
+  "main": "./extension.js",
+  "files": ["extension.js", "selection.js", "media/", "LICENSE"],
+  "capabilities": {
+    "untrustedWorkspaces": {"supported": true},
+    "virtualWorkspaces": {"supported": true}
+  },
+  "contributes": {
+    "commands": [
+      {"command": "glassbox.select", "category": "Glassbox", "title": "Select Run or Event", "icon": "$(list-selection)"},
+      {"command": "glassbox.inspect", "category": "Glassbox", "title": "Open Expanded Inspector", "icon": "$(screen-full)"},
+      {"command": "glassbox.companion", "category": "Glassbox", "title": "Open Companion", "icon": "$(link-external)"}
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {"id": "glassbox", "title": "Glassbox", "icon": "media/box.svg"}
+      ]
+    },
+    "views": {
+      "glassbox": [
+        {"id": "glassbox.glance", "type": "webview", "name": "Glance"}
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {"command": "glassbox.select", "when": "view == glassbox.glance", "group": "navigation@1"},
+        {"command": "glassbox.inspect", "when": "view == glassbox.glance", "group": "navigation@2"},
+        {"command": "glassbox.companion", "when": "view == glassbox.glance", "group": "navigation@3"}
+      ]
+    },
+    "configuration": {
+      "title": "Glassbox",
+      "properties": {
+        "glassbox.port": {
+          "type": "integer",
+          "default": 7337,
+          "minimum": 1,
+          "maximum": 65535,
+          "scope": "application",
+          "description": "Port of the Glassbox daemon on 127.0.0.1."
+        }
+      }
+    }
+  }
+}

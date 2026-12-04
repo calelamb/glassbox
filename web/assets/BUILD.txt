@@ -1,0 +1,1 @@
+Run make build to bundle the Glassbox graphical inspector.
