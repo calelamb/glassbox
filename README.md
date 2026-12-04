@@ -1,6 +1,12 @@
 # Glassbox
 
-Glassbox is a local, real-time inspector for what an agent or ordinary process is doing inside a sandbox. The companion opens at Glance, with an isometric enclosure and a history. Zoom through Activity, Causality and Evidence while keeping the same selected event. The recorder runs independently of the browser, editor and terminal.
+Glassbox is a local, real-time inspector for what an agent or ordinary process is doing inside a sandbox.
+
+https://github.com/user-attachments/assets/47fa135c-39a6-4450-ac76-1d9cf42670ac
+
+*In this 25-second VS Code demo, local policy blocks `/denied` at 0:09. At 0:13 the agent receives HTTP 200 from `/allowed`.*
+
+The companion opens at Glance, with an isometric enclosure and a history. Zoom through Activity, Causality and Evidence while keeping the same selected event. The recorder runs independently of the browser, editor and terminal.
 
 ## Watch a real container
 
