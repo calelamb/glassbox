@@ -22,6 +22,8 @@ install -m 644 benchmarks/ingestion/README.md "$stage/$name/benchmarks/ingestion
 install -m 644 integrations/README.md "$stage/$name/integrations/"
 install -m 644 "$(go env GOROOT)/LICENSE" "$stage/$name/licenses/go.txt"
 install -m 644 viewer/node_modules/three/LICENSE "$stage/$name/licenses/three.txt"
+install -m 644 viewer/node_modules/@fontsource-variable/ibm-plex-sans/LICENSE "$stage/$name/licenses/ibm-plex-sans.txt"
+install -m 644 viewer/node_modules/@fontsource/ibm-plex-mono/LICENSE "$stage/$name/licenses/ibm-plex-mono.txt"
 while IFS='|' read -r module directory; do
   if [[ -z "$module" || "$module" == glassbox ]]; then
     continue

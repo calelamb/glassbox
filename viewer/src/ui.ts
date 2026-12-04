@@ -33,6 +33,7 @@ const iconPaths: Record<string, string> = {
   list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.2M4 12h.2M4 18h.2" />',
   info: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5m0-8h.01"/>',
   wait: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+  filter: '<path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
   scan: '<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 12h8"/>',
 };
 
@@ -48,31 +49,30 @@ export function button(id: string, name: string, image: string, other = '') {
 export function layout() {
   return `
   <header class="app-header">
-    <div class="app-brand">${icon('logo', 29)}<span>Glassbox</span></div>
-    <div class="run-switch"><select id="run" aria-label="Run" disabled><option value="">Finding runs…</option></select>${icon('chevron', 14)}</div>
-    <div class="header-end"><span class="connection" id="connection" aria-live="polite"><span></span>Connecting</span><button class="text-button coverage-button" id="coverage-btn" type="button" aria-expanded="false">${icon('shield', 16)}<span>Coverage</span></button></div>
+    <div class="app-brand">${icon('logo', 22)}<span>Glassbox</span></div>
+    <div class="header-end"><span class="connection" id="connection" aria-live="polite"><span></span>Connecting</span><button class="text-button coverage-button" id="coverage-btn" type="button" aria-expanded="false">Coverage ${icon('shield', 14)}</button></div>
   </header>
   <main class="workspace">
     <div class="intro">
-      <div><div class="context-line"><span class="context-dot"></span><span>Sandbox inspector</span><span class="intro-mode" id="run-mode" hidden></span></div>
-      <h1 id="run-title">Sandbox activity</h1><p id="run-subtitle">Waiting for a run to inspect</p></div>
-      <div class="intro-counts"><div><span id="actor-count">–</span><small>Actors</small></div><div><span id="event-count">–</span><small>Events</small></div></div>
+      <div class="identity">
+        <div class="run-switch"><h1 id="run-title">Sandbox activity</h1>${icon('chevron', 15)}<select id="run" aria-label="Run" disabled><option value="">Finding runs…</option></select></div>
+        <div class="run-meta"><span class="intro-mode" id="run-mode" hidden></span><span id="run-subtitle">Waiting for a run to inspect</span><span id="actor-count" hidden></span></div>
+      </div>
     </div>
     <nav class="zoom-nav" aria-label="Inspection level">
-      ${levels.map((level, index) => `<button class="zoom-option" data-zoom="${index + 1}" aria-pressed="${index === 0}" type="button"><span>${icon(['scan', 'layers', 'network', 'file'][index], 15)}</span>${level}</button>`).join('')}
+      ${levels.map((level, index) => `<button class="zoom-option" data-zoom="${index + 1}" aria-pressed="${index === 0}" type="button">${level}</button>`).join('')}
     </nav>
     <div class="workspace-grid" id="workspace-grid">
       <div class="left-column">
         <section class="scene-card" aria-label="Sandbox map">
           <div class="card-head stage-head">
-            <div class="card-title">${icon('layers', 17)}<h2>Sandbox map</h2></div>
+            <div class="card-title"><h2>Sandbox map</h2></div>
             <span class="status-badge" id="stage-state"><i></i><span>Idle</span></span>
           </div>
           <div class="scene" id="scene">
             <div id="surface" class="surface" role="img" aria-label="Isometric view of the sandbox"></div>
             <div id="scene-labels" aria-label="Actors and resources"></div>
             <div id="external-label" class="outside-tag">Boundary</div>
-            <div class="stage-axis" aria-hidden="true"><svg width="38" height="30" viewBox="0 0 38 30" fill="none"><path d="M18 19V7m0 12L7 24m11-5 11 5" stroke="#70869c" stroke-width="1.1" stroke-linecap="round"/><circle cx="18" cy="19" r="1.6" fill="#a4d4dc"/><circle cx="18" cy="6" r="1.5" fill="#7890a6"/><circle cx="6" cy="24.3" r="1.5" fill="#7890a6"/><circle cx="30" cy="24.3" r="1.5" fill="#7890a6"/></svg></div>
             <div class="scene-zoom">${button('zoom-out', 'Zoom out', 'minus')}${button('zoom-in', 'Zoom in', 'plus')}</div>
           </div>
           <div class="state-line" id="state-line" aria-live="polite">${icon('wait', 19)}<div><strong>Waiting for activity</strong><span>Captured activity appears here as it happens.</span></div></div>
@@ -88,12 +88,13 @@ export function layout() {
       </div>
       <aside class="activity-card" aria-labelledby="activity-heading">
         <div class="card-head activity-head">
-          <div class="card-title">${icon('list', 18)}<h2 id="activity-heading">Event stream</h2></div>
+          <div class="card-title"><h2 id="activity-heading">Event stream</h2></div>
           ${button('pin', 'Pin selected event', 'pin')}
         </div>
         <div class="stream-tools">
           <div class="search">${icon('search', 17)}<input id="query" type="search" placeholder="Search events" aria-label="Search events" autocomplete="off"></div>
-          <div class="filter-set">
+          <button id="toggle-filters" class="text-button" type="button" aria-controls="stream-filters" aria-expanded="false">${icon('filter', 14)} <span>Filters</span></button>
+          <div class="filter-set" id="stream-filters" hidden>
             <label class="filter"><span class="sr-only">Event type</span><select id="kind"><option value="">All types</option>${kinds.map((kind) => `<option value="${kind}">${kindLabels[kind]}</option>`).join('')}</select>${icon('chevron', 13)}</label>
             <label class="filter"><span class="sr-only">Actor</span><select id="actor"><option value="">All actors</option></select>${icon('chevron', 13)}</label>
             <label class="filter outcome-filter"><span class="sr-only">Outcome</span><select id="outcome"><option value="">Any outcome</option><option value="ok">OK</option><option value="error">Error</option><option value="denied">Denied</option><option value="unknown">Unknown</option></select>${icon('chevron', 13)}</label>

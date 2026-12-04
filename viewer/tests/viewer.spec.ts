@@ -107,3 +107,16 @@ test('reconnect discards prior-generation history and preserves a pinned record'
   await expect(page.locator('#detail')).toContainText('blocked.test');
   await expect(page).toHaveURL(/event=event_2/);
 });
+
+test('collapsed filters show the active count and keep the search results at sidebar width', async ({ page }) => {
+  await page.setViewportSize({ width: 300, height: 800 });
+  await api(page);
+  await page.goto('/?embedded=1&renderer=canvas');
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Outcome', exact: true }).selectOption('denied');
+  await page.getByRole('button', { name: 'Filters (1)', exact: true }).click();
+  await expect(page.getByRole('combobox', { name: 'Outcome', exact: true })).toBeHidden();
+  await expect(page.locator('#stream .event-row')).toHaveCount(1);
+  await expect(page.locator('#stream')).toContainText('Denied');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(300);
+});

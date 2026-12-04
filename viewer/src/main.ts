@@ -21,6 +21,12 @@ const scene = new GlassScene(byId('surface'), byId('scene-labels'), byId('extern
 const runSelect = byId<HTMLSelectElement>('run');
 const actorSelect = byId<HTMLSelectElement>('actor');
 const coverage = byId<HTMLDialogElement>('coverage');
+const filterToggle = byId<HTMLButtonElement>('toggle-filters');
+filterToggle.addEventListener('click', () => {
+  const filters = byId('stream-filters');
+  filters.hidden = !filters.hidden;
+  filterToggle.setAttribute('aria-expanded', String(!filters.hidden));
+});
 const stream = byId('stream');
 const detail = byId('detail');
 const scrub = byId<HTMLInputElement>('scrub');
@@ -196,14 +202,17 @@ async function restoreCursor() {
 }
 
 function renderIntro() {
-  byId('run-title').textContent = run?.name || 'Sandbox activity';
-  byId('run-subtitle').textContent = run ? run.sandboxId || run.id : 'Waiting for a run to inspect';
+  byId('run-title').textContent = run?.name || run?.id || 'Sandbox activity';
+  const sandbox = run?.sandboxId ?? '';
+  const compactSandbox = sandbox.replace(/^docker:([a-f0-9]{12})[a-f0-9]+$/i, 'Docker / $1');
+  byId('run-subtitle').textContent = run ? compactSandbox || run.id : 'Waiting for a run to inspect';
   byId('run-subtitle').title = run ? [run.sandboxId, run.id].filter(Boolean).join(' · ') : '';
   const mode = byId('run-mode');
   mode.hidden = !run || !run.mode || run.mode === 'live';
   mode.textContent = run?.mode === 'fixture' ? 'Fixture' : 'Recording';
-  byId('actor-count').textContent = run ? actorNames.size.toLocaleString() : '–';
-  byId('event-count').textContent = run ? history.arrivals().length.toLocaleString() : '–';
+  const actorCount = byId('actor-count');
+  actorCount.hidden = !run;
+  actorCount.textContent = `${actorNames.size.toLocaleString()} ${actorNames.size === 1 ? 'actor' : 'actors'}`;
 }
 
 function setControl(control: HTMLElement, label: string, image: string) {
@@ -245,6 +254,11 @@ function renderControls() {
 
 function renderStream() {
   const arrivals = history.arrivals();
+  const filterCount = [filterKind, filterActor, filterOutcome].filter(Boolean).length;
+  filterToggle.classList.toggle('has-filters', filterCount > 0);
+  const filterLabel = filterCount ? `Filters (${filterCount})` : 'Filters';
+  const label = filterToggle.querySelector('span')!;
+  if (label.textContent !== filterLabel) label.textContent = filterLabel;
   const records = arrivals.filter((event) => matching(event, filterQuery, filterKind, filterActor, filterOutcome));
   const current = focusedEvent();
   const groups = groupRecords(records, current);

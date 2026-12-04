@@ -1,5 +1,5 @@
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, EdgesGeometry,
+  AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, DirectionalLight, EdgesGeometry,
   Float32BufferAttribute, Group, HemisphereLight, Line, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, OrthographicCamera, PlaneGeometry, RingGeometry, Scene, SphereGeometry,
   Vector3, WebGLRenderer,
@@ -22,7 +22,8 @@ function motionGeometry(event: Event, actor: Point): { from: Point; to: Point; c
   const resource = resourceNode(event)?.point;
   const from: Point = [actor[0], 0.72, actor[2]];
   const to: Point = resource ? [resource[0], 0.72, resource[2]] : [actor[0] + 0.68, 0.72, actor[2] - 0.30];
-  const color = motion === 'denial' ? '#ff8185' : motion === 'failure' ? '#f8ad84' : kindColors[event.kind];
+  const color = motion === 'denial' || motion === 'failure' ? '#b34832'
+    : motion === 'response' && event.outcome === 'ok' ? '#327150' : kindColors[event.kind];
   if (motion === 'denial') {
     const wallZ = to[0] > 3.8 ? interpolate(from, to, (3.8 - from[0]) / (to[0] - from[0]))[2] : to[2];
     return { from, to: [3.8, 1.04, clamp(wallZ, -2.7, 2.7)], color };
@@ -37,7 +38,7 @@ function cameraFor(width: number, height: number, detail: boolean) {
   const worldH = Math.max(detail ? 8.4 : 8.55, worldW / aspect);
   const camera = new OrthographicCamera(-worldH * aspect / 2, worldH * aspect / 2, worldH / 2, -worldH / 2, 0.1, 100);
   camera.position.set(11.5, 9.5, 13);
-  camera.lookAt(0.65, 1.12, 0);
+  camera.lookAt(0.65, .94, 0);
   camera.updateMatrixWorld();
   return camera;
 }
@@ -50,7 +51,7 @@ function pointProjector(camera: OrthographicCamera, width: number, height: numbe
 }
 
 function meshBox(x: number, y: number, z: number, color: string) {
-  return new Mesh(new BoxGeometry(x, y, z), new MeshStandardMaterial({ color, roughness: .68, metalness: .12 }));
+  return new Mesh(new BoxGeometry(x, y, z), new MeshStandardMaterial({ color, roughness: .92, metalness: 0 }));
 }
 
 function edges(mesh: Mesh, color: string, opacity: number) {
@@ -70,137 +71,131 @@ function ring(radius: number, width: number, color: string, opacity: number) {
   return mesh;
 }
 
-function staticScene(scene: Scene) {
-  scene.add(new AmbientLight('#8fb2c6', .45), new HemisphereLight('#c7eeff', '#465575', 1.7));
-  const key = new DirectionalLight('#bde8ff', 2.5);
-  key.position.set(1, 7, 5);
-  scene.add(key);
-  const underside = meshBox(8.05, .27, 6.25, '#1b2e43');
-  underside.position.y = -.235;
-  edges(underside, '#466779', .67);
-  scene.add(underside);
-  const floor = meshBox(7.61, .12, 5.82, '#294356');
-  floor.position.y = -.06;
-  edges(floor, '#6c94a7', .60);
-  scene.add(floor);
-  const grid = [];
-  for (let x = -3.55; x <= 3.56; x += .51) grid.push(x, .007, -2.91, x, .007, 2.91);
-  for (let z = -2.66; z <= 2.67; z += .48) grid.push(-3.8, .007, z, 3.8, .007, z);
-  const gridGeometry = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(grid, 3));
-  scene.add(new LineSegments(gridGeometry, new LineBasicMaterial({ color: '#7baabb', transparent: true, opacity: .21, depthWrite: false })));
+const paper = '#f5f4ef';
+const graphite = '#484d49';
+const boundary = '#636a65';
+const floorColor = '#e5e6de';
+const floorEdge = '#b4b8ac';
+const wallHeight = 2.2;
+const gridColor = '#697266';
+const gridLines: Point[][] = [];
+for (let x = -3; x <= 3; x++) gridLines.push([[x, .008, -2.9], [x, .008, 2.9]]);
+for (let z = -2; z <= 2; z++) gridLines.push([[-3.8, .008, z], [3.8, .008, z]]);
 
-  const wallMat = new MeshBasicMaterial({ color: '#4b778d', transparent: true, opacity: .12, depthWrite: false, side: 2 });
-  const rear = new Mesh(new PlaneGeometry(7.6, 2.9), wallMat);
-  rear.position.set(0, 1.45, -2.9);
-  const left = new Mesh(new PlaneGeometry(5.8, 2.9), wallMat);
-  left.position.set(-3.8, 1.45, 0);
+// The opening in the near upright keeps the actors legible through the glass.
+const frameLines: Point[][] = [
+  [[-3.8, wallHeight, 2.9], [-3.8, wallHeight, -2.9], [3.8, wallHeight, -2.9], [3.8, wallHeight, 2.9], [-3.8, wallHeight, 2.9]],
+  [[-3.8, 0, 2.9], [-3.8, wallHeight, 2.9]], [[-3.8, 0, -2.9], [-3.8, wallHeight, -2.9]],
+  [[3.8, 0, -2.9], [3.8, wallHeight, -2.9]], [[3.8, 0, 2.9], [3.8, .31, 2.9]],
+  [[3.8, wallHeight - .31, 2.9], [3.8, wallHeight, 2.9]],
+];
+
+function staticScene(scene: Scene) {
+  scene.add(new AmbientLight('#ffffff', .65), new HemisphereLight('#ffffff', '#deddd5', 1.15));
+  const key = new DirectionalLight('#fffcf2', 1.8);
+  key.position.set(-3, 7, 5);
+  scene.add(key);
+
+  const top = new MeshBasicMaterial({ color: floorColor });
+  const side = new MeshBasicMaterial({ color: '#c8cbc1' });
+  const floor = new Mesh(new BoxGeometry(7.6, .12, 5.8), [side, side, top, side, side, side]);
+  floor.position.y = -.06;
+  edges(floor, boundary, .65);
+  scene.add(floor);
+  const grid = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(gridLines.flat(2), 3));
+  scene.add(new LineSegments(grid, new LineBasicMaterial({ color: gridColor, transparent: true, opacity: .16, depthWrite: false })));
+
+  const glass = new MeshBasicMaterial({ color: '#b8c1b8', transparent: true, opacity: .15, depthWrite: false, side: 2 });
+  const rear = new Mesh(new PlaneGeometry(7.6, wallHeight), glass);
+  rear.position.set(0, wallHeight / 2, -2.9);
+  const left = new Mesh(new PlaneGeometry(5.8, wallHeight), glass);
+  left.position.set(-3.8, wallHeight / 2, 0);
   left.rotation.y = Math.PI / 2;
   scene.add(rear, left);
-  for (const height of [0, 2.9]) {
-    const opacity = height ? .59 : .84;
-    scene.add(line([[-3.8, height, 2.9], [-3.8, height, -2.9], [3.8, height, -2.9]], '#79c0d0', opacity));
-    scene.add(line([[-3.8, height, 2.9], [3.8, height, 2.9], [3.8, height, -2.9]], '#78b6c5', height ? .22 : .65));
-  }
-  for (const x of [-3.8, 3.8]) {
-    for (const z of [-2.9, 2.9]) {
-      const strong = x === -3.8 || z === -2.9;
-      if (strong) scene.add(line([[x, 0, z], [x, 2.9, z]], '#80b7ca', .57));
-      else {
-        scene.add(line([[x, 0, z], [x, .52, z]], '#80b7ca', .57));
-        scene.add(line([[x, 2.48, z], [x, 2.9, z]], '#80b7ca', .34));
-      }
-      for (const y of [.04, 2.9]) {
-        scene.add(line([[x - .14, y, z], [x, y, z], [x, y + (y < 1 ? .15 : -.15), z]], '#a9deea', .86));
-      }
-    }
-  }
-  for (let z = -2.4; z <= 2.6; z += .82) {
-    scene.add(line([[3.82, .015, z], [4.05, .015, z]], '#7ab3c7', .64));
-    scene.add(line([[5.05, .015, z], [5.16, .015, z]], '#496b8a', .52));
-  }
-  scene.add(line([[4.05, .015, -2.9], [4.05, .015, 2.9]], '#669eb5', .28));
+  for (const points of frameLines) scene.add(line(points, boundary, .62));
+}
 
-  const plinth = meshBox(1.5, .07, 1.5, '#284254');
-  plinth.position.set(-.16, .035, .04);
-  edges(plinth, '#608e9e', .63);
-  scene.add(plinth);
-  const center = ring(.36, .021, '#6096a8', .44);
-  center.position.set(-.16, .074, .04);
-  scene.add(center);
-  scene.add(line([[-.43, .077, .04], [.11, .077, .04]], '#6096a8', .37));
-  scene.add(line([[-.16, .077, -.23], [-.16, .077, .31]], '#6096a8', .37));
+function nodeFill(node: MapNode) {
+  if (node.agent) return node.color;
+  if (node.place === 'file') return '#dfded1';
+  if (node.place === 'actor') return '#828c86';
+  if (node.place === 'endpoint') return '#8d9eaa';
+  return '#b4b4a9';
 }
 
 function createNode(node: MapNode) {
   const group = new Group();
-  const color = node.color;
+  const color = nodeFill(node);
   const colored: Mesh[] = [];
-  const grounding = new Mesh(new CylinderGeometry(node.place === 'actor' ? .39 : .31, node.place === 'actor' ? .39 : .31, .055, 6),
-    new MeshStandardMaterial({ color: '#173142', roughness: .72 }));
-  grounding.position.y = .06;
-  group.add(grounding);
-  edges(grounding, color, .55);
   if (node.place === 'actor' && node.agent) {
-    const body = meshBox(.4, .35, .32, color);
-    body.position.y = .34;
-    const head = meshBox(.54, .32, .36, color);
-    head.position.y = .67;
-    const visor = meshBox(.34, .092, .016, '#15323c');
-    visor.position.set(.02, .67, .188);
-    const eye = meshBox(.145, .029, .02, '#e1fff6');
-    eye.position.set(.06, .67, .206);
-    group.add(body, head, visor, eye, line([[.10, .83, 0], [.10, 1, 0]], color, .8));
-    const tip = new Mesh(new SphereGeometry(.045, 7, 5), new MeshBasicMaterial({ color }));
-    tip.position.set(.10, 1, 0);
+    const body = meshBox(.44, .35, .33, color);
+    body.position.y = .40;
+    const head = meshBox(.64, .35, .44, color);
+    head.position.y = .75;
+    const visor = meshBox(.50, .15, .024, '#263746');
+    visor.position.set(0, .75, .224);
+    group.add(body, head, visor);
+    for (const direction of [-1, 1]) {
+      const eye = meshBox(.061, .047, .014, '#fffcf1');
+      eye.position.set(direction * .115, .75, .246);
+      const foot = meshBox(.17, .14, .24, graphite);
+      foot.position.set(direction * .15, .14, .015);
+      const arm = meshBox(.09, .23, .15, color);
+      arm.position.set(direction * .29, .43, .015);
+      group.add(arm, foot, eye);
+    }
+    group.add(line([[.16, .93, 0], [.16, 1.06, 0]], graphite));
+    const tip = new Mesh(new SphereGeometry(.043, 8, 6), new MeshBasicMaterial({ color }));
+    tip.position.set(.16, 1.06, 0);
     group.add(tip);
     colored.push(head, body);
-    edges(head, '#cfedf0', .39);
+    edges(head, '#263746', .55);
   } else if (node.place === 'actor') {
     const shell = meshBox(.52, .57, .44, color);
     shell.position.y = .42;
-    const front = meshBox(.39, .25, .019, '#193044');
+    const front = meshBox(.39, .25, .019, '#35433f');
     front.position.set(0, .49, .229);
     const display = meshBox(.133, .036, .018, color);
     display.position.set(.04, .47, .248);
-    const status = meshBox(.044, .044, .018, '#e5fff6');
+    const status = meshBox(.044, .044, .018, '#f4f5e8');
     status.position.set(-.105, .51, .248);
     group.add(shell, front, display, status);
-    edges(shell, '#cae2ed', .44);
+    edges(shell, graphite, .65);
     colored.push(shell);
   } else if (node.place === 'file') {
     const file = meshBox(.36, .49, .10, color);
     file.rotation.y = -.21;
     file.position.y = .35;
     group.add(file);
-    edges(file, '#d4fff5', .52);
+    edges(file, graphite, .81);
     colored.push(file);
     for (let index = 0; index < 3; index++) {
-      const glyph = meshBox(index === 0 ? .19 : .14, .018, .014, '#315466');
+      const glyph = meshBox(index === 0 ? .19 : .14, .018, .014, '#586057');
       glyph.position.set(.012, .43 - index * .075, .066);
       group.add(glyph);
     }
   } else if (node.place === 'endpoint') {
     const server = meshBox(.49, .46, .51, color);
     server.position.y = .34;
-    edges(server, '#c9e2ff', .62);
+    edges(server, graphite, .74);
     group.add(server);
     colored.push(server);
     for (let index = 0; index < 2; index++) {
-      group.add(line([[-.15, .30 + index * .11, .261], [.10, .30 + index * .11, .261]], '#234566'));
+      group.add(line([[-.15, .30 + index * .11, .261], [.10, .30 + index * .11, .261]], '#374956'));
     }
   } else {
     const crate = meshBox(.49, .37, .50, color);
     crate.position.y = .29;
-    edges(crate, '#c9d8ee', .55);
+    edges(crate, graphite, .69);
     group.add(crate);
     colored.push(crate);
     if (node.place === 'mount') {
-      const slot = meshBox(.29, .068, .024, '#3a365a');
+      const slot = meshBox(.29, .068, .024, '#4a514a');
       slot.position.set(0, .31, .259);
       group.add(slot);
     }
   }
-  const halo = ring(.54, .028, color, .74);
+  const halo = ring(.47, .023, node.color, .72);
   halo.position.y = .011;
   group.add(halo);
   return { group, halo, colored };
@@ -208,7 +203,7 @@ function createNode(node: MapNode) {
 
 function webGLSurface(container: HTMLElement): Surface {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
-  renderer.setClearColor('#101622', 0);
+  renderer.setClearColor(paper, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
   container.append(renderer.domElement);
   const scene = new Scene();
@@ -262,7 +257,7 @@ function webGLSurface(container: HTMLElement): Surface {
         object.halo.visible = node.active || node.selected || node.waiting;
         for (const mesh of object.colored) {
           (mesh.material as MeshStandardMaterial).emissive.copy(new Color(node.color));
-          (mesh.material as MeshStandardMaterial).emissiveIntensity = node.active ? .26 : node.selected ? .15 : .02;
+          (mesh.material as MeshStandardMaterial).emissiveIntensity = node.active ? .10 : 0;
         }
       }
       for (const child of transients.children) {
@@ -378,30 +373,31 @@ function canvasSurface(container: HTMLElement): Surface {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.clearRect(0, 0, width, height);
       context.lineWidth = 1;
-      cube(0, -.34, 0, 8.05, .26, 6.25, '#1b2e43', '#37566a');
-      cube(0, -.075, 0, 7.6, .075, 5.8, '#294453', '#587888');
-      for (let x = -3.55; x <= 3.56; x += .51) polygon([[x, .01, -2.9], [x, .01, 2.9]], '', '#4f788855');
-      for (let z = -2.66; z <= 2.67; z += .48) polygon([[-3.8, .01, z], [3.8, .01, z]], '', '#4f788855');
-      polygon([[-3.8, 0, -2.9], [3.8, 0, -2.9], [3.8, 2.9, -2.9], [-3.8, 2.9, -2.9], [-3.8, 0, -2.9]], '#5dbbdd12', '#6eb8ca88');
-      polygon([[-3.8, 0, 2.9], [-3.8, 0, -2.9], [-3.8, 2.9, -2.9], [-3.8, 2.9, 2.9], [-3.8, 0, 2.9]], '#5dbbdd12', '#6eb8ca88');
-      polygon([[-3.8, 2.9, 2.9], [3.8, 2.9, 2.9], [3.8, 2.9, -2.9]], '', '#8cbbcf55');
-      polygon([[4.05, .01, -2.9], [4.05, .01, 2.9]], '', '#6397b078');
-      cube(-.16, .008, .04, 1.45, .067, 1.45, '#294555', '#658b99');
-      circle([-.16, .077, .04], 11, '#6096a8');
+      cube(0, -.12, 0, 7.6, .12, 5.8, floorColor, floorEdge);
+      for (const points of gridLines) polygon(points, '', gridColor + '29');
+      polygon([[-3.8, 0, -2.9], [3.8, 0, -2.9], [3.8, wallHeight, -2.9], [-3.8, wallHeight, -2.9]], '#b8c1b826');
+      polygon([[-3.8, 0, 2.9], [-3.8, 0, -2.9], [-3.8, wallHeight, -2.9], [-3.8, wallHeight, 2.9]], '#b8c1b826');
+      for (const points of frameLines) polygon(points, '', boundary + 'a0');
       for (const node of frame.nodes.slice().sort((a, b) => a.point[0] + a.point[2] - b.point[0] - b.point[2])) {
         const [x, y, z] = framePoint(node);
-        const color = node.color;
+        const color = nodeFill(node);
         const scale = Math.min(width / 12, height / 7.6);
-        cube(x, y, z, .65, .07, .65, '#163141', color);
-        if (node.active || node.selected || node.waiting) circle([x, y + .02, z], scale * .52, color);
+        if (node.active || node.selected || node.waiting) circle([x, y + .015, z], scale * .46, node.color);
         if (node.agent) {
-          cube(x, y + .10, z, .39, .43, .34, color, '#c7ecdf77');
-          cube(x, y + .47, z, .56, .29, .43, color, '#c7ecdf99');
-          polygon([[x, y + .76, z], [x, y + 1.01, z]], '', color);
-          circle([x, y + 1.01, z], 2, color, true);
-          polygon([[x - .17, y + .63, z + .22], [x + .19, y + .63, z + .22]], '', '#182b38');
+          for (const direction of [-1, 1]) cube(x + direction * .15, y + .07, z, .17, .14, .24, graphite, graphite);
+          cube(x, y + .22, z, .44, .35, .33, color, '#384957');
+          cube(x, y + .575, z, .64, .35, .44, color, '#384957');
+          polygon([[x - .23, y + .68, z + .23], [x + .23, y + .68, z + .23],
+            [x + .23, y + .82, z + .23], [x - .23, y + .82, z + .23]], '#263746');
+          for (const direction of [-1, 1]) circle([x + direction * .115, y + .75, z + .24], scale * .028, paper, true);
+          polygon([[x + .16, y + .93, z], [x + .16, y + 1.06, z]], '', graphite);
+          circle([x + .16, y + 1.06, z], scale * .045, color, true);
         } else {
-          cube(x, y + .07, z, node.place === 'file' ? .36 : .48, node.place === 'actor' ? .59 : .4, node.place === 'file' ? .12 : .48, color, '#c7ecdf77');
+          const file = node.place === 'file';
+          const depth = file ? .12 : .48;
+          const height = node.place === 'actor' ? .59 : .43;
+          cube(x, y + .07, z, file ? .36 : .48, height, depth, color, graphite);
+          for (const h of [.21, .3]) polygon([[x - .11, y + h, z + depth / 2], [x + .08, y + h, z + depth / 2]], '', graphite);
         }
       }
       for (const trace of frame.traces) {
@@ -570,8 +566,13 @@ export class GlassScene {
     if (this.selected?.outcome === 'denied' && !traces.some(({ event }) => event.id === this.selected?.id)) {
       traces.push({ event: this.selected, ...motionGeometry(this.selected, this.positions.reserve(this.selected.actor.id)), progress: .92, alpha: .66 });
     }
-    this.surface.render({ nodes, traces });
-    this.renderLabels(nodes);
+    const isWorker = (node: DrawNode) => node.place === 'actor' && (node.agent || node.event.actor.kind === 'worker');
+    const hasWorker = nodes.some(isWorker);
+    const visible = this.zoom === 1 ? nodes.filter(node =>
+      node.active || node.selected || node.waiting || isWorker(node) || (!hasWorker && node.place === 'actor')
+      || node.place === 'mount' || node.place === 'endpoint' || node.place === 'file') : nodes;
+    this.surface.render({ nodes: visible, traces });
+    this.renderLabels(visible);
     this.renderHitTargets(traces);
     this.frameCount++;
     this.sceneElement.dataset.frames = String(this.frameCount);
@@ -653,7 +654,7 @@ export class GlassScene {
       label.remove();
       this.labels.delete(id);
     }
-    const [x, y] = this.surface.project([4.55, 0, 3.0]);
+    const [x, y] = this.surface.project([3.8, 0, 3.48]);
     this.hint.style.left = `${x.toFixed(1)}px`;
     this.hint.style.top = `${y.toFixed(1)}px`;
   }

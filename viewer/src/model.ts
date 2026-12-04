@@ -17,8 +17,8 @@ export type Batch = { events: Event[] | null; next: number; oldest: number; drop
 
 export const kinds: EventKind[] = ['tool', 'process', 'file', 'network', 'policy', 'mount', 'lifecycle', 'metric', 'capture'];
 export const kindColors: Record<EventKind, string> = {
-  tool: '#a489ff', process: '#e8ab61', file: '#58dec4', network: '#79a9ff',
-  policy: '#ff8185', mount: '#c0b0ff', lifecycle: '#91a5bf', metric: '#7290a9', capture: '#91a5bf',
+  tool: '#475c7d', process: '#6c6150', file: '#586957', network: '#3158a5',
+  policy: '#735f52', mount: '#6a6576', lifecycle: '#636760', metric: '#606a70', capture: '#636760',
 };
 
 export class History {
@@ -243,7 +243,7 @@ export class ActorPositions {
 export type MapNode = {
   id: string; label: string; place: Place; point: Point; event: Event; color: string; agent?: boolean; count: number;
 };
-export const actorColors = ['#78dfca', '#a994ff', '#ffc080', '#7facff', '#ed96cd', '#d1de85'];
+export const actorColors = ['#3158a5', '#34516c', '#586f9f', '#3c6970', '#575074', '#3a6892'];
 export function actorColor(id: string) { return actorColors[hash(id) % actorColors.length]; }
 
 export function actorNode(event: Event): MapNode {
