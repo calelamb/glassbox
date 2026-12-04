@@ -140,7 +140,7 @@ def command(cli, *args, **kwargs):
     return subprocess.run([cli, *args], check=True, timeout=25, **kwargs)
 
 
-def run_demo(args):
+def run_demo(args, on_ready=None):
     parsed = urlsplit(args.url)
     if parsed.scheme != "http" or parsed.hostname != "127.0.0.1" or parsed.path not in {"", "/"}:
         raise ValueError("Docker demos need a daemon on http://127.0.0.1:<port> on the Linux Docker host")
@@ -182,6 +182,8 @@ def run_demo(args):
             command(cli, "attach", runtime, "--run", run_id, env=env)
             run = until(lambda: find_run(port, run_id), "the Docker recorder to register the run")
             print(f"Watch this run with {shlex.join([*invocation, 'open', run_id])}", flush=True)
+            if on_ready:
+                on_ready(run_id)
             print(f"Demo starts in {args.lead_in:g}s. Output directory is {output}", flush=True)
             time.sleep(args.lead_in)
             marker = output / ".sandbox.tmp"

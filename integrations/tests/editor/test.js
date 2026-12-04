@@ -37,8 +37,10 @@ exports.run = async () => {
       }
       assert.fail('webview did not request the expected URL: ' + requests.map(url => url.href));
     };
-    await vscode.commands.executeCommand('workbench.view.extension.glassbox');
-    await waitFor(() => requests.some(url => url.searchParams.get('zoom') === '1'));
+    await vscode.commands.executeCommand('glassbox.showSidebar', 'run=launcher-smoke&zoom=1');
+    await waitFor(() => requests.some(url =>
+      url.searchParams.get('run') === 'launcher-smoke' &&
+      url.searchParams.get('embedded') === '1' && url.searchParams.get('zoom') === '1'));
     await new Promise(resolve => setTimeout(resolve, 500));
     await vscode.commands.executeCommand('glassbox.inspect');
     await waitFor(() => requests.some(url =>

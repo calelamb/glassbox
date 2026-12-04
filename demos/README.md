@@ -1,5 +1,26 @@
 # Docker acceptance runs
 
+## Watch in VS Code
+
+With the Glassbox CLI, VS Code CLI, Python 3, and local Linux Docker available,
+install the extension from this checkout once and launch a fresh run:
+
+```sh
+integrations/package.sh dist
+code --install-extension dist/glassbox.vsix --force
+./scripts/demo-vscode.py
+```
+
+After an extension upgrade, reload any open VS Code window before launching.
+The launcher starts the local recorder if needed, opens Glance on the new run,
+and gives you eight seconds before the agent starts. On first use VS Code may
+ask you to open the extension link. Choose **Open**. Each major step is spaced
+3.5 seconds apart, including the denied request and the successful one.
+Set `--lead-in 20` for more startup time or `--pace 5` to slow the workload.
+The recorder keeps running so you can inspect the resulting receipt and events.
+
+## Run from the terminal
+
 Start the recorder with `./bin/glassbox serve` on a local Linux Docker host. The
 demos require Python 3 on the host and pull a digest-pinned Python image on
 first use. From the repository root in a second terminal, run either scenario.

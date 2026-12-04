@@ -34,6 +34,14 @@ To open an exact moment, use `glassbox event RUN EVENT`, `glassbox tui RUN EVENT
 
 ## Walkthroughs
 
+With the Glassbox VS Code extension 0.1.1 or newer installed, launch a fresh agent run in the sidebar from this checkout.
+
+```sh
+./scripts/demo-vscode.py
+```
+
+The launcher opens Glance before the agent attempts `/denied` and `/allowed`. It starts the local recorder if needed. See the [VS Code demo setup](demos/README.md#watch-in-vs-code) for installation and timing options.
+
 Run the recorder first. These demos use a digest-pinned Docker image and actual operations. The agent is a deterministic, instrumented script. The worker produces a PNG thumbnail.
 
 ```sh

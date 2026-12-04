@@ -135,6 +135,15 @@ function activate(context) {
     render(inspector.webview, true);
   }
 
+  async function showSidebar(query) {
+    const next = typeof query === 'string' ? readSelection(query) : undefined;
+    await vscode.commands.executeCommand('glassbox.glance.focus');
+    if (next) {
+      remember(next);
+      if (glance) render(glance.webview, false);
+    }
+  }
+
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider('glassbox.glance', {
       resolveWebviewView(view) {
@@ -168,14 +177,18 @@ function activate(context) {
         void vscode.window.showErrorMessage(error.message);
       }
     }),
+    vscode.commands.registerCommand('glassbox.showSidebar', showSidebar),
     vscode.commands.registerCommand('glassbox.inspect', showInspector),
     vscode.commands.registerCommand('glassbox.companion', showCompanion),
     vscode.window.registerUriHandler({
-      handleUri(uri) {
-        if (uri.path !== '/open') return;
+      async handleUri(uri) {
         try {
-          remember(readSelection(uri.query));
-          showInspector();
+          if (uri.path === '/sidebar') {
+            await showSidebar(uri.query);
+          } else if (uri.path === '/open') {
+            remember(readSelection(uri.query));
+            showInspector();
+          }
         } catch (error) {
           void vscode.window.showErrorMessage(error.message);
         }
